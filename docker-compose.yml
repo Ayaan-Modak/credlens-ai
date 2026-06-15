@@ -1,0 +1,35 @@
+services:
+
+  backend:
+    build: .
+    container_name: credlens-api
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - .:/app
+
+    command: >
+      uvicorn api.app:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+
+  frontend:
+    build: .
+    container_name: credlens-ui
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      - backend
+
+    volumes:
+      - .:/app
+
+    command: >
+      streamlit run frontend/app.py
+      --server.port 8501
+      --server.address 0.0.0.0
